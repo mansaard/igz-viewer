@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#14232b" />
+  <meta name="description" content="View IngeTrazo .igz and SketchUp .skp 3D models on phone, tablet or desktop." />
+  <title>IGZ Viewer</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="IGZ Viewer" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script type="module" crossorigin src="./assets/index-FaiUB6Cu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Co7bOQZ2.css">
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="28" height="28" />
+      <div class="brand-text">
+        <strong>IGZ Viewer</strong>
+        <span id="file-name">IngeTrazo &amp; SketchUp models</span>
+      </div>
+    </div>
+    <button class="btn" id="btn-open-top" title="Open a model" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Open</span>
+    </button>
+  </header>
+
+  <main id="start" class="start">
+    <div class="start-card" id="drop-zone">
+      <svg class="start-art" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 14 104 38v44L60 106 16 82V38z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M16 38 60 62l44-24M60 62v44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M38 26 82 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/>
+      </svg>
+      <h1>Open a 3D model</h1>
+      <p>Pick an IngeTrazo <code>.igz</code> or SketchUp <code>.skp</code> file to orbit, pan and zoom around it. Files stay on this device; nothing is uploaded.</p>
+      <button class="btn btn-primary" id="btn-open">Choose a file</button>
+      <p class="hint desktop-only">or drop the file anywhere on this window</p>
+    </div>
+  </main>
+
+  <nav class="toolbar" id="toolbar" hidden>
+    <button class="tool" id="t-fit" title="Zoom to fit (F)">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg>
+      <span>Fit</span>
+    </button>
+    <button class="tool" id="t-views" title="Standard views">
+      <svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+      <span>Views</span>
+    </button>
+    <button class="tool" id="t-scenes" title="Saved scenes" hidden>
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2.5v9L17 14"/></svg>
+      <span>Scenes</span>
+    </button>
+    <button class="tool" id="t-walk" title="Walk through the model">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 2.5 2.5V21M11.5 15l1-5.5M12.5 9.5 9 11v3M12.5 9.5l2.5 2.5 3 1"/></svg>
+      <span>Walk</span>
+    </button>
+    <button class="tool" id="t-proj" title="Perspective / Parallel (P)">
+      <svg viewBox="0 0 24 24" class="ico-persp"><path d="M3 19 9 5h6l6 14z"/><path d="M6 12h12"/></svg>
+      <span id="t-proj-label">Perspective</span>
+    </button>
+    <button class="tool is-on" id="t-edges" title="Show edges (E)">
+      <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h6M13 19h6M5 5v6M19 13v6"/></svg>
+      <span>Edges</span>
+    </button>
+    <button class="tool" id="t-info" title="Model info">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <span>Info</span>
+    </button>
+  </nav>
+
+  <div class="joystick" id="joystick" hidden aria-label="Walk joystick"><div class="joy-knob"></div></div>
+
+  <div class="popover" id="pop-views" hidden>
+    <div class="pop-title">Standard views</div>
+    <div class="view-grid">
+      <button data-view="iso">Iso</button>
+      <button data-view="top">Top</button>
+      <button data-view="front">Front</button>
+      <button data-view="back">Back</button>
+      <button data-view="left">Left</button>
+      <button data-view="right">Right</button>
+    </div>
+  </div>
+
+  <div class="popover" id="pop-scenes" hidden>
+    <div class="pop-title">Scenes in this model</div>
+    <div class="scene-list" id="scene-list"></div>
+  </div>
+
+  <div class="popover" id="pop-info" hidden>
+    <div class="pop-title">Model</div>
+    <dl class="info" id="info-list"></dl>
+  </div>
+
+  <div class="loader" id="loader" hidden>
+    <div class="spinner"></div>
+    <div id="loader-text">Loading…</div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="drop-veil" id="drop-veil" hidden><div>Drop the .igz or .skp file to open it</div></div>
+
+  <input type="file" id="file-input" hidden />
+</body>
+</html>

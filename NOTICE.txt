@@ -1,0 +1,4 @@
+IGZ Viewer - web build.
+Includes three.js (MIT), fflate (MIT) and OpenSKP (MIT, github.com/iamahsanmehmood/openskp).
+Reads IngeTrazo .igz files (format by the IngeTrazo project, github.com/ingelibre/ingetrazo).
+Not affiliated with IngeTrazo or Trimble/SketchUp.
