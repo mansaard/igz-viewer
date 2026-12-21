@@ -13,19 +13,24 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="IGZ Viewer" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <script type="module" crossorigin src="./assets/index-FaiUB6Cu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Co7bOQZ2.css">
+  <script type="module" crossorigin src="./assets/index-zpoucvu7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-E-pbkSbZ.css">
 </head>
 <body>
   <div id="viewport"></div>
 
   <header class="topbar">
+    <div class="topbar-left">
+    <button class="btn btn-icon" id="btn-home" title="Home: recent models" aria-label="Home" hidden>
+      <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+    </button>
     <div class="brand">
       <img src="icons/icon.svg" alt="" width="28" height="28" />
       <div class="brand-text">
         <strong>IGZ Viewer</strong>
         <span id="file-name">IngeTrazo &amp; SketchUp models</span>
       </div>
+    </div>
     </div>
     <button class="btn" id="btn-open-top" title="Open a model" hidden>
       <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -34,7 +39,21 @@
   </header>
 
   <main id="start" class="start">
-    <div class="start-card" id="drop-zone">
+    <section class="home" id="home" hidden>
+      <div class="home-head">
+        <h1>Recent models</h1>
+        <button class="link" id="btn-clear">Clear all</button>
+      </div>
+      <div class="recent-grid" id="recent-grid">
+        <button class="open-tile" id="btn-open-tile">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <strong>Open a file</strong>
+          <small>.igz or .skp</small>
+        </button>
+      </div>
+      <p class="hint">Copies of these models are kept on this device only. Nothing is uploaded.</p>
+    </section>
+    <div class="start-card" id="drop-zone" hidden>
       <svg class="start-art" viewBox="0 0 120 120" aria-hidden="true">
         <path d="M60 14 104 38v44L60 106 16 82V38z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
         <path d="M16 38 60 62l44-24M60 62v44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
