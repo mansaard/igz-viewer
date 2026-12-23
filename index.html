@@ -12,9 +12,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="IGZ Viewer" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <script type="module" crossorigin src="./assets/index-zpoucvu7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-E-pbkSbZ.css">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script type="module" crossorigin src="./assets/index-CoEk_UhK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BAIbW1_r.css">
 </head>
 <body>
   <div id="viewport"></div>
@@ -64,6 +64,10 @@
       <button class="btn btn-primary" id="btn-open">Choose a file</button>
       <p class="hint desktop-only">or drop the file anywhere on this window</p>
     </div>
+    <a class="get-app" id="get-app" href="https://github.com/mansaard/igz-viewer/releases/latest/download/IGZ-Viewer.apk" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg>
+      <span><strong>Get the Android app</strong><small>APK, 4 MB. Opens .skp and .igz from your file manager</small></span>
+    </a>
   </main>
 
   <nav class="toolbar" id="toolbar" hidden>
@@ -129,6 +133,6 @@
   <div class="toast" id="toast" hidden></div>
   <div class="drop-veil" id="drop-veil" hidden><div>Drop the .igz or .skp file to open it</div></div>
 
-  <input type="file" id="file-input" hidden />
+  <input type="file" id="file-input" hidden />
 </body>
 </html>
